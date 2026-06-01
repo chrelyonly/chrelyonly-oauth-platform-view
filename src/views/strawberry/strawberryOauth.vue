@@ -175,8 +175,8 @@ onMounted(() => {
   getUserLogin()
   // 获取参数
   const params = new URLSearchParams(window.location.search)
-  loginForm.value.clientId = params.get('type')
-  redirectUri.value = params.get('redirectUri')
+  loginForm.value.clientId = params.get('type') || "moment"
+  redirectUri.value = params.get('redirectUri') || "https://oauth2.chrelyonly.cn/"
 
 //   判断是否存在旧的授权信息，如果存在就直接登陆了
 })
