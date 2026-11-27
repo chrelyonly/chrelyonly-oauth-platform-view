@@ -154,8 +154,11 @@ const handleCancel = () => {
 /* dialog */
 
 :deep(.oauth-dialog) {
+  width: 90% !important;
+  max-width: 520px;
   border-radius: 28px;
   overflow: hidden;
+  margin: 0 auto;
 }
 
 :deep(.oauth-dialog .el-dialog__body) {
@@ -346,6 +349,55 @@ const handleCancel = () => {
 
 .confirm-btn:hover {
   transform: translateY(-2px);
+}
+
+@media screen and (max-width: 600px) {
+  :deep(.oauth-dialog) {
+    width: 92% !important;
+    border-radius: 20px;
+  }
+
+  :deep(.oauth-dialog .el-dialog__body) {
+    padding: 20px 16px;
+  }
+
+  .oauth-title {
+    font-size: 22px;
+  }
+
+  .oauth-desc {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .scope-list {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .scope-item {
+    padding: 12px 14px;
+    font-size: 13px;
+    border-radius: 12px;
+  }
+
+  .oauth-tip {
+    padding: 10px 14px;
+    font-size: 12px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+  }
+
+  .oauth-actions {
+    gap: 10px;
+  }
+
+  .cancel-btn,
+  .confirm-btn {
+    height: 44px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
 }
 
 </style>

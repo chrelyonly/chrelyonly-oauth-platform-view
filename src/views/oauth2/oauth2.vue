@@ -79,8 +79,11 @@ async function exchangeToken() {
 
 <style scoped>
 .oauth-container {
+  width: 90%;
   max-width: 400px;
-  margin: 50px auto;
+  margin: 40px auto;
+  padding: 24px 16px;
+  box-sizing: border-box;
   text-align: center;
 }
 button {
@@ -91,6 +94,7 @@ button {
   border: none;
   border-radius: 6px;
   cursor: pointer;
+  max-width: 100%;
 }
 .result {
   margin-top: 20px;

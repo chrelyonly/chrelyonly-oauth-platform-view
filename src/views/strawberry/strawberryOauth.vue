@@ -384,11 +384,12 @@ onMounted(() => {
 .oauth-list {
   display: flex;
   gap: 12px;
-
   flex-wrap: wrap;
 }
 
 .oauth-item {
+  flex: 1;
+  min-width: calc(50% - 6px);
   height: 42px;
 
   padding: 0 16px;
@@ -412,6 +413,7 @@ onMounted(() => {
   font-size: 14px;
 
   color: #555;
+  box-sizing: border-box;
 }
 
 .oauth-item:hover {
@@ -442,13 +444,17 @@ onMounted(() => {
 
 .login-page {
   width: 100%;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
 
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 24px 16px;
 
   background: linear-gradient(
       135deg,
@@ -464,11 +470,14 @@ onMounted(() => {
   border-radius: 50%;
   filter: blur(90px);
   opacity: 0.45;
+  pointer-events: none;
 }
 
 .blur1 {
   width: 320px;
   height: 320px;
+  max-width: 80vw;
+  max-height: 80vw;
   background: #ff9ecf;
   top: -60px;
   left: -80px;
@@ -477,6 +486,8 @@ onMounted(() => {
 .blur2 {
   width: 260px;
   height: 260px;
+  max-width: 70vw;
+  max-height: 70vw;
   background: #ffc8dd;
   bottom: -80px;
   right: -50px;
@@ -484,10 +495,12 @@ onMounted(() => {
 
 .login-container {
   width: 980px;
+  max-width: 100%;
 
   background: rgba(255, 255, 255, 0.75);
 
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 
   border: 1px solid rgba(255, 255, 255, 0.7);
 
@@ -500,6 +513,7 @@ onMounted(() => {
   overflow: hidden;
 
   z-index: 2;
+  margin: auto;
 }
 
 /* 左边 */
@@ -633,6 +647,21 @@ onMounted(() => {
 
 :deep(.el-input-group__append) {
   padding: 0;
+  background: #fafafa;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #f0f0f0;
+  border-left: none;
+}
+
+:deep(.el-input-group__append .el-image) {
+  height: 100%;
+  min-width: 100px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 :deep(.el-input__inner) {
@@ -680,27 +709,156 @@ onMounted(() => {
   transform: translateY(-2px);
 }
 
-/* 响应式 */
+/* 响应式适配 */
 @media screen and (max-width: 900px) {
-
   .login-container {
-    width: 92%;
+    width: 100%;
+    max-width: 540px;
     height: auto;
-
     flex-direction: column;
+    border-radius: 24px;
   }
 
   .left-content {
     width: 100%;
-    padding: 45px;
+    padding: 36px 28px;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
   }
 
-  .login-card {
-    padding: 45px;
+  .logo-box {
+    width: 64px;
+    height: 64px;
+    font-size: 30px;
+    border-radius: 20px;
+    margin-bottom: 18px;
   }
 
   .left-content h1 {
-    font-size: 32px;
+    font-size: 28px;
+  }
+
+  .left-content p {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  .tips {
+    margin-top: 20px;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .login-card {
+    padding: 36px 28px;
+    box-sizing: border-box;
+  }
+
+  .card-title {
+    font-size: 24px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .login-page {
+    padding: 16px 12px;
+  }
+
+  .login-container {
+    border-radius: 20px;
+    box-shadow: 0 6px 24px rgba(255, 182, 193, 0.2);
+  }
+
+  .left-content {
+    padding: 24px 20px 16px;
+  }
+
+  .logo-box {
+    width: 52px;
+    height: 52px;
+    font-size: 24px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+  }
+
+  .left-content h1 {
+    font-size: 22px;
+  }
+
+  .left-content p {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+
+  .tips {
+    margin-top: 12px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .login-card {
+    padding: 20px 16px;
+  }
+
+  .card-title {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+
+  :deep(.el-form-item) {
+    margin-bottom: 16px;
+  }
+
+  :deep(.el-input__wrapper) {
+    height: 46px;
+    border-radius: 14px;
+  }
+
+  :deep(.el-input__inner) {
+    font-size: 14px;
+  }
+
+  .login-options {
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+
+  .login-btn {
+    height: 46px;
+    border-radius: 14px;
+    font-size: 15px;
+  }
+
+  .oauth-login {
+    margin-top: 20px;
+  }
+
+  .oauth-divider {
+    margin-bottom: 16px;
+  }
+
+  .oauth-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .oauth-item {
+    height: 38px;
+    padding: 0 10px;
+    font-size: 13px;
+    border-radius: 10px;
   }
 }
 </style>
